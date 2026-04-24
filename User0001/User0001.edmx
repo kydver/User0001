@@ -1,0 +1,445 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище user0001Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Furmu">
+          <Key>
+            <PropertyRef Name="IdFirmu" />
+          </Key>
+          <Property Name="IdFirmu" Type="int" Nullable="false" />
+          <Property Name="Nazvanie" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdDirektora" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kompanii">
+          <Key>
+            <PropertyRef Name="IdKompanii" />
+          </Key>
+          <Property Name="IdKompanii" Type="int" Nullable="false" />
+          <Property Name="Nazvanie" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdPolsovatela" Type="int" />
+        </EntityType>
+        <EntityType Name="Polsovatelu">
+          <Key>
+            <PropertyRef Name="IdPolsovatela" />
+          </Key>
+          <Property Name="IdPolsovatela" Type="int" Nullable="false" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Pochta" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Telefon" Type="bigint" Nullable="false" />
+          <Property Name="Parol" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Foto" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdRoli" Type="int" Nullable="false" />
+          <Property Name="Pol" Type="nvarchar" MaxLength="50" />
+          <Property Name="DataRojdenia" Type="date" />
+          <Property Name="StajRabotuLet" Type="int" />
+          <Property Name="Adres" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Roli">
+          <Key>
+            <PropertyRef Name="IdRoli" />
+          </Key>
+          <Property Name="IdRoli" Type="int" Nullable="false" />
+          <Property Name="NazvanieRoli" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Voditeli">
+          <Key>
+            <PropertyRef Name="IdVoditela" />
+          </Key>
+          <Property Name="IdVoditela" Type="int" Nullable="false" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Pochta" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Telefon" Type="bigint" Nullable="false" />
+          <Property Name="Parol" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Foto" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Pol" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Zakazu">
+          <Key>
+            <PropertyRef Name="IDZakaza" />
+          </Key>
+          <Property Name="IDZakaza" Type="int" Nullable="false" />
+          <Property Name="IdKompanii" Type="int" Nullable="false" />
+          <Property Name="DataOtpravki" Type="date" Nullable="false" />
+          <Property Name="DniVPyti" Type="int" Nullable="false" />
+          <Property Name="IdPostavchika" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ZakazuFirmu">
+          <Key>
+            <PropertyRef Name="IdZakaza" />
+            <PropertyRef Name="IdFirmu" />
+          </Key>
+          <Property Name="IdZakaza" Type="int" Nullable="false" />
+          <Property Name="IdFirmu" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ZakazuVoditeli">
+          <Key>
+            <PropertyRef Name="IdZakaza" />
+            <PropertyRef Name="IdVoditela" />
+          </Key>
+          <Property Name="IdZakaza" Type="int" Nullable="false" />
+          <Property Name="IdVoditela" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Kompanii_Polsovatelu">
+          <End Role="Polsovatelu" Type="Self.Polsovatelu" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Kompanii" Type="Self.Kompanii" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Polsovatelu">
+              <PropertyRef Name="IdPolsovatela" />
+            </Principal>
+            <Dependent Role="Kompanii">
+              <PropertyRef Name="IdPolsovatela" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polsovatelu_Roli">
+          <End Role="Roli" Type="Self.Roli" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Polsovatelu" Type="Self.Polsovatelu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roli">
+              <PropertyRef Name="IdRoli" />
+            </Principal>
+            <Dependent Role="Polsovatelu">
+              <PropertyRef Name="IdRoli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ZakazuVoditeli_Voditeli">
+          <End Role="Voditeli" Type="Self.Voditeli" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ZakazuVoditeli" Type="Self.ZakazuVoditeli" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Voditeli">
+              <PropertyRef Name="IdVoditela" />
+            </Principal>
+            <Dependent Role="ZakazuVoditeli">
+              <PropertyRef Name="IdVoditela" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ZakazuVoditeli_Zakazu">
+          <End Role="Zakazu" Type="Self.Zakazu" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ZakazuVoditeli" Type="Self.ZakazuVoditeli" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakazu">
+              <PropertyRef Name="IDZakaza" />
+            </Principal>
+            <Dependent Role="ZakazuVoditeli">
+              <PropertyRef Name="IdZakaza" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user0001ModelContainer">
+          <EntitySet Name="Furmu" EntityType="Self.Furmu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kompanii" EntityType="Self.Kompanii" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Polsovatelu" EntityType="Self.Polsovatelu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roli" EntityType="Self.Roli" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Voditeli" EntityType="Self.Voditeli" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zakazu" EntityType="Self.Zakazu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ZakazuFirmu" EntityType="Self.ZakazuFirmu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ZakazuVoditeli" EntityType="Self.ZakazuVoditeli" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Kompanii_Polsovatelu" Association="Self.FK_Kompanii_Polsovatelu">
+            <End Role="Polsovatelu" EntitySet="Polsovatelu" />
+            <End Role="Kompanii" EntitySet="Kompanii" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polsovatelu_Roli" Association="Self.FK_Polsovatelu_Roli">
+            <End Role="Roli" EntitySet="Roli" />
+            <End Role="Polsovatelu" EntitySet="Polsovatelu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ZakazuVoditeli_Voditeli" Association="Self.FK_ZakazuVoditeli_Voditeli">
+            <End Role="Voditeli" EntitySet="Voditeli" />
+            <End Role="ZakazuVoditeli" EntitySet="ZakazuVoditeli" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ZakazuVoditeli_Zakazu" Association="Self.FK_ZakazuVoditeli_Zakazu">
+            <End Role="Zakazu" EntitySet="Zakazu" />
+            <End Role="ZakazuVoditeli" EntitySet="ZakazuVoditeli" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user0001Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Furmu">
+          <Key>
+            <PropertyRef Name="IdFirmu" />
+          </Key>
+          <Property Name="IdFirmu" Type="Int32" Nullable="false" />
+          <Property Name="Nazvanie" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IdDirektora" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kompanii">
+          <Key>
+            <PropertyRef Name="IdKompanii" />
+          </Key>
+          <Property Name="IdKompanii" Type="Int32" Nullable="false" />
+          <Property Name="Nazvanie" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IdPolsovatela" Type="Int32" />
+          <NavigationProperty Name="Polsovatelu" Relationship="Self.FK_Kompanii_Polsovatelu" FromRole="Kompanii" ToRole="Polsovatelu" />
+        </EntityType>
+        <EntityType Name="Polsovatelu">
+          <Key>
+            <PropertyRef Name="IdPolsovatela" />
+          </Key>
+          <Property Name="IdPolsovatela" Type="Int32" Nullable="false" />
+          <Property Name="FIO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Pochta" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Telefon" Type="Int64" Nullable="false" />
+          <Property Name="Parol" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Foto" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IdRoli" Type="Int32" Nullable="false" />
+          <Property Name="Pol" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DataRojdenia" Type="DateTime" Precision="0" />
+          <Property Name="StajRabotuLet" Type="Int32" />
+          <Property Name="Adres" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Kompanii" Relationship="Self.FK_Kompanii_Polsovatelu" FromRole="Polsovatelu" ToRole="Kompanii" />
+          <NavigationProperty Name="Roli" Relationship="Self.FK_Polsovatelu_Roli" FromRole="Polsovatelu" ToRole="Roli" />
+        </EntityType>
+        <EntityType Name="Roli">
+          <Key>
+            <PropertyRef Name="IdRoli" />
+          </Key>
+          <Property Name="IdRoli" Type="Int32" Nullable="false" />
+          <Property Name="NazvanieRoli" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Polsovatelu" Relationship="Self.FK_Polsovatelu_Roli" FromRole="Roli" ToRole="Polsovatelu" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Voditeli">
+          <Key>
+            <PropertyRef Name="IdVoditela" />
+          </Key>
+          <Property Name="IdVoditela" Type="Int32" Nullable="false" />
+          <Property Name="FIO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Pochta" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Telefon" Type="Int64" Nullable="false" />
+          <Property Name="Parol" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Foto" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Pol" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Zakazu" Relationship="Self.ZakazuVoditeli" FromRole="Voditeli" ToRole="Zakazu" />
+        </EntityType>
+        <EntityType Name="Zakazu">
+          <Key>
+            <PropertyRef Name="IDZakaza" />
+          </Key>
+          <Property Name="IDZakaza" Type="Int32" Nullable="false" />
+          <Property Name="IdKompanii" Type="Int32" Nullable="false" />
+          <Property Name="DataOtpravki" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DniVPyti" Type="Int32" Nullable="false" />
+          <Property Name="IdPostavchika" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Voditeli" Relationship="Self.ZakazuVoditeli" FromRole="Zakazu" ToRole="Voditeli" />
+        </EntityType>
+        <EntityType Name="ZakazuFirmu">
+          <Key>
+            <PropertyRef Name="IdZakaza" />
+            <PropertyRef Name="IdFirmu" />
+          </Key>
+          <Property Name="IdZakaza" Type="Int32" Nullable="false" />
+          <Property Name="IdFirmu" Type="Int32" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Kompanii_Polsovatelu">
+          <End Role="Polsovatelu" Type="Self.Polsovatelu" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Kompanii" Type="Self.Kompanii" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Polsovatelu">
+              <PropertyRef Name="IdPolsovatela" />
+            </Principal>
+            <Dependent Role="Kompanii">
+              <PropertyRef Name="IdPolsovatela" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polsovatelu_Roli">
+          <End Role="Roli" Type="Self.Roli" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Polsovatelu" Type="Self.Polsovatelu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roli">
+              <PropertyRef Name="IdRoli" />
+            </Principal>
+            <Dependent Role="Polsovatelu">
+              <PropertyRef Name="IdRoli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ZakazuVoditeli">
+          <End Role="Voditeli" Type="Self.Voditeli" Multiplicity="*" />
+          <End Role="Zakazu" Type="Self.Zakazu" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="user0001Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Furmu" EntityType="Self.Furmu" />
+          <EntitySet Name="Kompanii" EntityType="Self.Kompanii" />
+          <EntitySet Name="Polsovatelu" EntityType="Self.Polsovatelu" />
+          <EntitySet Name="Roli" EntityType="Self.Roli" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Voditeli" EntityType="Self.Voditeli" />
+          <EntitySet Name="Zakazu" EntityType="Self.Zakazu" />
+          <EntitySet Name="ZakazuFirmu" EntityType="Self.ZakazuFirmu" />
+          <AssociationSet Name="FK_Kompanii_Polsovatelu" Association="Self.FK_Kompanii_Polsovatelu">
+            <End Role="Polsovatelu" EntitySet="Polsovatelu" />
+            <End Role="Kompanii" EntitySet="Kompanii" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polsovatelu_Roli" Association="Self.FK_Polsovatelu_Roli">
+            <End Role="Roli" EntitySet="Roli" />
+            <End Role="Polsovatelu" EntitySet="Polsovatelu" />
+          </AssociationSet>
+          <AssociationSet Name="ZakazuVoditeli" Association="Self.ZakazuVoditeli">
+            <End Role="Voditeli" EntitySet="Voditeli" />
+            <End Role="Zakazu" EntitySet="Zakazu" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user0001ModelContainer" CdmEntityContainer="user0001Entities">
+          <EntitySetMapping Name="Furmu">
+            <EntityTypeMapping TypeName="user0001Model.Furmu">
+              <MappingFragment StoreEntitySet="Furmu">
+                <ScalarProperty Name="IdFirmu" ColumnName="IdFirmu" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+                <ScalarProperty Name="IdDirektora" ColumnName="IdDirektora" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kompanii">
+            <EntityTypeMapping TypeName="user0001Model.Kompanii">
+              <MappingFragment StoreEntitySet="Kompanii">
+                <ScalarProperty Name="IdKompanii" ColumnName="IdKompanii" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+                <ScalarProperty Name="IdPolsovatela" ColumnName="IdPolsovatela" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Polsovatelu">
+            <EntityTypeMapping TypeName="user0001Model.Polsovatelu">
+              <MappingFragment StoreEntitySet="Polsovatelu">
+                <ScalarProperty Name="IdPolsovatela" ColumnName="IdPolsovatela" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+                <ScalarProperty Name="Pochta" ColumnName="Pochta" />
+                <ScalarProperty Name="Telefon" ColumnName="Telefon" />
+                <ScalarProperty Name="Parol" ColumnName="Parol" />
+                <ScalarProperty Name="Foto" ColumnName="Foto" />
+                <ScalarProperty Name="IdRoli" ColumnName="IdRoli" />
+                <ScalarProperty Name="Pol" ColumnName="Pol" />
+                <ScalarProperty Name="DataRojdenia" ColumnName="DataRojdenia" />
+                <ScalarProperty Name="StajRabotuLet" ColumnName="StajRabotuLet" />
+                <ScalarProperty Name="Adres" ColumnName="Adres" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roli">
+            <EntityTypeMapping TypeName="user0001Model.Roli">
+              <MappingFragment StoreEntitySet="Roli">
+                <ScalarProperty Name="IdRoli" ColumnName="IdRoli" />
+                <ScalarProperty Name="NazvanieRoli" ColumnName="NazvanieRoli" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="user0001Model.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Voditeli">
+            <EntityTypeMapping TypeName="user0001Model.Voditeli">
+              <MappingFragment StoreEntitySet="Voditeli">
+                <ScalarProperty Name="IdVoditela" ColumnName="IdVoditela" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+                <ScalarProperty Name="Pochta" ColumnName="Pochta" />
+                <ScalarProperty Name="Telefon" ColumnName="Telefon" />
+                <ScalarProperty Name="Parol" ColumnName="Parol" />
+                <ScalarProperty Name="Foto" ColumnName="Foto" />
+                <ScalarProperty Name="Pol" ColumnName="Pol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zakazu">
+            <EntityTypeMapping TypeName="user0001Model.Zakazu">
+              <MappingFragment StoreEntitySet="Zakazu">
+                <ScalarProperty Name="IDZakaza" ColumnName="IDZakaza" />
+                <ScalarProperty Name="IdKompanii" ColumnName="IdKompanii" />
+                <ScalarProperty Name="DataOtpravki" ColumnName="DataOtpravki" />
+                <ScalarProperty Name="DniVPyti" ColumnName="DniVPyti" />
+                <ScalarProperty Name="IdPostavchika" ColumnName="IdPostavchika" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ZakazuFirmu">
+            <EntityTypeMapping TypeName="user0001Model.ZakazuFirmu">
+              <MappingFragment StoreEntitySet="ZakazuFirmu">
+                <ScalarProperty Name="IdZakaza" ColumnName="IdZakaza" />
+                <ScalarProperty Name="IdFirmu" ColumnName="IdFirmu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="ZakazuVoditeli" TypeName="user0001Model.ZakazuVoditeli" StoreEntitySet="ZakazuVoditeli">
+            <EndProperty Name="Voditeli">
+              <ScalarProperty Name="IdVoditela" ColumnName="IdVoditela" />
+            </EndProperty>
+            <EndProperty Name="Zakazu">
+              <ScalarProperty Name="IDZakaza" ColumnName="IdZakaza" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
